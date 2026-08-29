@@ -24,5 +24,7 @@ double map_to_imag(int y, int height);
 int mandelbrot_pixel(double real, double imag, int max_iter);
 void write_pgm(const char* filename, unsigned char* data, int width, int height);
 double get_time();
+void calcular_serial(Config config);
+void calcular_openmp(Config config);
 
 #endif

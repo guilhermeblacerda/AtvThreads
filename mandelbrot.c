@@ -57,7 +57,7 @@ double get_time() {
     return ts.tv_sec + ts.tv_nsec / 1e9;
 }
 
-void calculate_serial(Config config) {
+void calcular_serial(Config config) {
     unsigned char* image = (unsigned char*)malloc(config.width * config.height * sizeof(unsigned char));
     if (!image) {
         fprintf(stderr, "Erro ao alocar memória para imagem serial\n");
@@ -75,6 +75,30 @@ void calculate_serial(Config config) {
     
     char filename[100];
     snprintf(filename, sizeof(filename), "mandelbrot_%s_serial.pgm", config.login);
+    write_pgm(filename, image, config.width, config.height);
+    
+    free(image);
+}
+
+void calcular_openmp(Config config) {
+    unsigned char* image = (unsigned char*)malloc(config.width * config.height * sizeof(unsigned char));
+    if (!image) {
+        fprintf(stderr, "Erro ao alocar memória para imagem OpenMP\n");
+        return;
+    }
+    
+    #pragma omp parallel for collapse(2) num_threads(config.num_threads)
+    for (int y = 0; y < config.height; y++) {
+        for (int x = 0; x < config.width; x++) {
+            double real = map_to_real(x, config.width);
+            double imag = map_to_imag(y, config.height);
+            int iter = mandelbrot_pixel(real, imag, config.max_iterations);
+            image[y * config.width + x] = (unsigned char)((iter * 255) / config.max_iterations);
+        }
+    }
+    
+    char filename[100];
+    snprintf(filename, sizeof(filename), "mandelbrot_%s_openmp.pgm", config.login);
     write_pgm(filename, image, config.width, config.height);
     
     free(image);
