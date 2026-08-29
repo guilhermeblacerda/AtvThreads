@@ -32,3 +32,27 @@ int mandelbrot_pixel(double real, double imag, int max_iter) {
     }
     return iter;
 }
+
+void write_pgm(const char* filename, unsigned char* data, int width, int height) {
+    FILE* file = fopen(filename, "w");
+    if (!file) {
+        fprintf(stderr, "Erro ao abrir arquivo: %s\n", filename);
+        return;
+    }
+    
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            fprintf(file, "%d", data[y * width + x]);
+            if (x < width - 1) fprintf(file, " ");
+        }
+        fprintf(file, "\n");
+    }
+    
+    fclose(file);
+}
+
+double get_time() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + ts.tv_nsec / 1e9;
+}
