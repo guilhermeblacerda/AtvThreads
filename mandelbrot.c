@@ -252,3 +252,59 @@ void abrir_arquivo_times(double serial_time, double openmp_time,
     
     fclose(file);
 }
+
+int main(int argc, char* argv[]) {
+    if (argc != 5) {
+        fprintf(stderr, "Uso: %s <largura> <altura> <max_iteracoes> <num_threads>\n", argv[0]);
+        return 1;
+    }
+    
+    Config config;
+    config.width = atoi(argv[1]);
+    config.height = atoi(argv[2]);
+    config.max_iterations = atoi(argv[3]);
+    config.num_threads = atoi(argv[4]);
+    strcpy(config.login, "gbl2");
+    
+    if (config.width <= 0 || config.height <= 0 || 
+        config.max_iterations <= 0 || config.num_threads <= 0) {
+        fprintf(stderr, "Todos os argumentos devem ser positivos\n");
+        return 1;
+    }
+    
+    printf("Iniciando cálculos...\n");
+    printf("Dimensões: %dx%d, Iterações: %d, Threads: %d\n",
+           config.width, config.height, config.max_iterations, config.num_threads);
+    
+    double start_time = get_time();
+    calculate_serial(config);
+    double serial_time = get_time() - start_time;
+    printf("Serial completado em %.6f segundos\n", serial_time);
+    
+    start_time = get_time();
+    calculate_openmp(config);
+    double openmp_time = get_time() - start_time;
+    printf("OpenMP completado em %.6f segundos\n", openmp_time);
+    
+    start_time = get_time();
+    calculate_pthreads1(config);
+    double pthreads1_time = get_time() - start_time;
+    printf("Pthreads 1 completado em %.6f segundos\n", pthreads1_time);
+    
+    start_time = get_time();
+    calculate_pthreads2(config);
+    double pthreads2_time = get_time() - start_time;
+    printf("Pthreads 2 completado em %.6f segundos\n", pthreads2_time);
+    
+    write_times_file(serial_time, openmp_time, pthreads1_time, pthreads2_time, config);
+    
+    printf("Todos os cálculos concluídos!\n");
+    printf("Arquivos gerados:\n");
+    printf("- mandelbrot_%s_serial.pgm\n", config.login);
+    printf("- mandelbrot_%s_openmp.pgm\n", config.login);
+    printf("- mandelbrot_%s_pthreads1.pgm\n", config.login);
+    printf("- mandelbrot_%s_pthreads2.pgm\n", config.login);
+    printf("- times.txt\n");
+    
+    return 0;
+}
