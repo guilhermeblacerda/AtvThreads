@@ -4,13 +4,13 @@
 double map_to_real(int x, int width) {
     double real_min = -2.0;
     double real_max = 1.0;
-    return real_min + (x * (real_max - real_min)) / (width - 1);
+    return real_min + (x * (real_max - real_min)) / (width);
 }
 
 double map_to_imag(int y, int height) {
     double imag_min = -1.5;
     double imag_max = 1.5;
-    return imag_min + (y * (imag_max - imag_min)) / (height - 1);
+    return imag_min + (y * (imag_max - imag_min)) / (height);
 }
 
 int mandelbrot_pixel(double real, double imag, int max_iter) {
@@ -22,13 +22,13 @@ int mandelbrot_pixel(double real, double imag, int max_iter) {
         double z_real2 = z_real * z_real - z_imag * z_imag + real;
         double z_imag2 = 2.0 * z_real * z_imag + imag;
         
-        if (z_real2 * z_real2 + z_imag2 * z_imag2 > 4.0) {
-            break;
-        }
-        
         z_real = z_real2;
         z_imag = z_imag2;
         iter++;
+
+        if (z_real2 * z_real2 + z_imag2 * z_imag2 > 4.0) {
+            break;
+        }
     }
     return iter;
 }
@@ -214,7 +214,7 @@ void calcular_pthreads2(Config config) {
         thread_data[i].inicio_linha = linha_atual;
         
         int linhas_extras = (i < linhas_restantes) ? 1 : 0;
-        thread_data[i].fim_linha = linha_atual + linhas_por_thread + linhas_restantes;
+        thread_data[i].fim_linha = linha_atual + linhas_por_thread + linhas_extras;
         
         thread_data[i].config = config;
         thread_data[i].image = image;
@@ -245,10 +245,10 @@ void abrir_arquivo_times(double serial_time, double openmp_time,
         return;
     }
     
-    fprintf(file, "Serial: %.6f segundos\n", serial_time);
-    fprintf(file, "OpenMP: %.6f segundos\n", openmp_time);
-    fprintf(file, "Pthreads 1 (divisão por linhas): %.6f segundos\n", pthreads1_time);
-    fprintf(file, "Pthreads 2 (divisão por blocos): %.6f segundos\n", pthreads2_time);
+    fprintf(file, "Serial: %.6f s\n", serial_time);
+    fprintf(file, "OpenMP: %.6f s\n", openmp_time);
+    fprintf(file, "Pthreads 1: %.6f s\n", pthreads1_time);
+    fprintf(file, "Pthreads 2: %.6f s\n", pthreads2_time);
     
     fclose(file);
 }
@@ -277,26 +277,26 @@ int main(int argc, char* argv[]) {
            config.width, config.height, config.max_iterations, config.num_threads);
     
     double start_time = get_time();
-    calculate_serial(config);
+    calcular_serial(config);
     double serial_time = get_time() - start_time;
     printf("Serial completado em %.6f segundos\n", serial_time);
     
     start_time = get_time();
-    calculate_openmp(config);
+    calcular_openmp(config);
     double openmp_time = get_time() - start_time;
     printf("OpenMP completado em %.6f segundos\n", openmp_time);
     
     start_time = get_time();
-    calculate_pthreads1(config);
+    calcular_pthreads1(config);
     double pthreads1_time = get_time() - start_time;
     printf("Pthreads 1 completado em %.6f segundos\n", pthreads1_time);
     
     start_time = get_time();
-    calculate_pthreads2(config);
+    calcular_pthreads2(config);
     double pthreads2_time = get_time() - start_time;
     printf("Pthreads 2 completado em %.6f segundos\n", pthreads2_time);
     
-    write_times_file(serial_time, openmp_time, pthreads1_time, pthreads2_time, config);
+    abrir_arquivo_times(serial_time, openmp_time, pthreads1_time, pthreads2_time, config);
     
     printf("Todos os cálculos concluídos!\n");
     printf("Arquivos gerados:\n");
