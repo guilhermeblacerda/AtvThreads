@@ -236,3 +236,19 @@ void calcular_pthreads2(Config config) {
     free(threads);
     free(thread_data);
 }
+
+void abrir_arquivo_times(double serial_time, double openmp_time, 
+                     double pthreads1_time, double pthreads2_time, Config config) {
+    FILE* file = fopen("times.txt", "w");
+    if (!file) {
+        fprintf(stderr, "Erro ao abrir arquivo times.txt\n");
+        return;
+    }
+    
+    fprintf(file, "Serial: %.6f segundos\n", serial_time);
+    fprintf(file, "OpenMP: %.6f segundos\n", openmp_time);
+    fprintf(file, "Pthreads 1 (divisão por linhas): %.6f segundos\n", pthreads1_time);
+    fprintf(file, "Pthreads 2 (divisão por blocos): %.6f segundos\n", pthreads2_time);
+    
+    fclose(file);
+}

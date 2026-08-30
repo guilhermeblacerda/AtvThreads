@@ -33,7 +33,6 @@ void write_pgm(const char* filename, unsigned char* data, int width, int height)
 double get_time();
 void calcular_serial(Config config);
 void calcular_openmp(Config config);
-
 void calcular_pthreads1(Config config);
 void calcular_pthreads2(Config config);
 
