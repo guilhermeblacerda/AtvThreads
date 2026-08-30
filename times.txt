@@ -1,4 +1,0 @@
-Serial: 0.110575 segundos
-OpenMP: 0.107447 segundos
-Pthreads 1 (divisão por linhas): 0.110715 segundos
-Pthreads 2 (divisão por blocos): 0.108183 segundos
