@@ -103,3 +103,67 @@ void calcular_openmp(Config config) {
     
     free(image);
 }
+
+void* pthreads_worker1(void* arg) {
+    ThreadData* data = (ThreadData*)arg;
+    
+    for (int y = data->start_row; y < data->end_row; y++) {
+        for (int x = 0; x < data->config.width; x++) {
+            double real = map_to_real(x, data->config.width);
+            double imag = map_to_imag(y, data->config.height);
+            int iter = mandelbrot_pixel(real, imag, data->config.max_iterations);
+            data->image[y * data->config.width + x] = 
+                (unsigned char)((iter * 255) / data->config.max_iterations);
+        }
+    }
+    
+    return NULL;
+}
+
+void calcular_pthreads1(Config config) {
+    unsigned char* image = (unsigned char*)malloc(config.width * config.height * sizeof(unsigned char));
+    if (!image) {
+        fprintf(stderr, "Erro ao alocar memória para imagem Pthreads1\n");
+        return;
+    }
+    
+    pthread_t* threads = (pthread_t*)malloc(config.num_threads * sizeof(pthread_t));
+    ThreadData* thread_data = (ThreadData*)malloc(config.num_threads * sizeof(ThreadData));
+    
+    if (!threads || !thread_data) {
+        fprintf(stderr, "Erro ao alocar memória para threads\n");
+        free(image);
+        return;
+    }
+    
+    int linhas_por_thread = config.height / config.num_threads;
+    int linhas_restantes = config.height % config.num_threads;
+    int linha_atual = 0;
+    
+    for (int i = 0; i < config.num_threads; i++) {
+        thread_data[i].thread_id = i;
+        thread_data[i].start_row = linha_atual;
+        
+        int linhas_extras = (i < linhas_restantes) ? 1 : 0;
+        thread_data[i].fim_linha = linha_atual + linhas_por_thread + linhas_extras;
+        
+        thread_data[i].config = config;
+        thread_data[i].image = image;
+        
+        linha_atual = thread_data[i].fim_linha;
+        
+        pthread_create(&threads[i], NULL, pthreads_worker1, &thread_data[i]);
+    }
+    
+    for (int i = 0; i < config.num_threads; i++) {
+        pthread_join(threads[i], NULL);
+    }
+    
+    char filename[100];
+    snprintf(filename, sizeof(filename), "mandelbrot_%s_pthreads1.pgm", config.login);
+    write_pgm(filename, image, config.width, config.height);
+    
+    free(image);
+    free(threads);
+    free(thread_data);
+}

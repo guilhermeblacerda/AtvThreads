@@ -18,6 +18,13 @@ typedef struct {
     char login[10];
 } Config;
 
+typedef struct {
+    int thread_id;
+    int inicio_linha;
+    int fim_linha;
+    Config config;
+    unsigned char* image;
+} ThreadData;
 
 double map_to_real(int x, int width);
 double map_to_imag(int y, int height);
@@ -26,5 +33,9 @@ void write_pgm(const char* filename, unsigned char* data, int width, int height)
 double get_time();
 void calcular_serial(Config config);
 void calcular_openmp(Config config);
+
+void calcular_pthreads1(Config config);
+void calcular_pthreads2(Config config);
+
 
 #endif
