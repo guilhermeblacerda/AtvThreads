@@ -1,0 +1,85 @@
+Iniciando cálculos...
+Dimensões: 4x4, Iterações: 50, Threads: 1
+Serial completado em 0.003255 segundos
+OpenMP completado em 0.003121 segundos
+Pthreads 1 completado em 0.004133 segundos
+Pthreads 2 completado em 0.003858 segundos
+Todos os cálculos concluídos!
+Arquivos gerados:
+- mandelbrot_gbl2_serial.pgm
+- mandelbrot_gbl2_openmp.pgm
+- mandelbrot_gbl2_pthreads1.pgm
+- mandelbrot_gbl2_pthreads2.pgm
+- times.txt
+5 5 5 5
+5 5 5 5
+255 255 255 255
+5 5 5 5
+
+Iniciando cálculos...
+Dimensões: 10x6, Iterações: 40, Threads: 4
+Serial completado em 0.005382 segundos
+OpenMP completado em 0.009594 segundos
+Pthreads 1 completado em 0.007446 segundos
+Pthreads 2 completado em 0.006397 segundos
+Todos os cálculos concluídos!
+Arquivos gerados:
+- mandelbrot_gbl2_serial.pgm
+- mandelbrot_gbl2_openmp.pgm
+- mandelbrot_gbl2_pthreads1.pgm
+- mandelbrot_gbl2_pthreads2.pgm
+- times.txt
+6 6 6 12 12 12 12 12 12 12
+6 12 19 19 19 25 44 25 19 12
+6 19 19 31 38 255 255 255 44 19
+255 255 255 255 255 255 255 255 44 19
+6 19 19 31 38 255 255 255 44 19
+6 12 19 19 19 25 44 25 19 12
+
+Iniciando cálculos...
+Dimensões: 20x20, Iterações: 50, Threads: 3
+Serial completado em 0.005206 segundos
+OpenMP completado em 0.006690 segundos
+Pthreads 1 completado em 0.005565 segundos
+munmap_chunk(): invalid pointer
+Aborted (core dumped)
+5 5 5 5 5 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+10 10 10 5 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+10 10 10 10 10 10 15 15 15 15 15 15 15 15 15 10 10 10 10 10
+10 10 10 10 15 15 15 15 15 15 20 20 40 30 20 15 15 10 10 10
+10 10 10 10 15 15 15 15 20 20 20 25 45 56 25 20 15 15 10 10
+10 10 10 10 15 15 15 20 20 25 30 35 255 255 35 25 20 15 15 10
+10 10 10 10 15 15 20 25 25 35 255 255 255 255 255 71 76 15 15 10
+5 15 15 15 20 30 25 30 35 255 255 255 255 255 255 255 35 20 15 15
+10 10 10 10 25 51 61 66 45 255 255 255 255 255 255 255 76 20 15 15
+10 10 10 10 86 96 255 255 255 255 255 255 255 255 255 255 142 20 15 15
+10 10 10 10 255 255 255 255 255 255 255 255 255 255 255 255 35 20 15 15
+15 10 10 10 86 96 255 255 255 255 255 255 255 255 255 255 142 20 15 15
+10 10 10 10 25 51 61 66 45 255 255 255 255 255 255 255 76 20 15 15
+10 10 10 10 20 30 25 30 35 255 255 255 255 255 255 255 35 20 15 15
+5 10 15 15 15 15 20 25 25 35 255 255 255 255 255 71 76 15 15 10
+10 10 10 10 15 15 15 20 20 25 30 35 255 255 35 25 20 15 15 10
+10 10 10 10 15 15 15 15 20 20 20 25 45 56 25 20 15 15 10 10
+10 10 10 10 15 15 15 15 15 15 20 20 40 30 20 15 15 10 10 10
+10 10 10 10 10 10 15 15 15 15 15 15 15 15 15 10 10 10 10 10
+10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10
+
+Iniciando cálculos...
+Dimensões: 6x6, Iterações: 30, Threads: 3
+Serial completado em 0.003942 segundos
+OpenMP completado em 0.003981 segundos
+Pthreads 1 completado em 0.003897 segundos
+Pthreads 2 completado em 0.003745 segundos
+Todos os cálculos concluídos!
+Arquivos gerados:
+- mandelbrot_gbl2_serial.pgm
+- mandelbrot_gbl2_openmp.pgm
+- mandelbrot_gbl2_pthreads1.pgm
+- mandelbrot_gbl2_pthreads2.pgm
+- times.txt
+8 8 17 17 17 17
+8 25 34 76 25 17
+8 42 76 255 127 17
+8 42 76 255 127 17
+8 25 34 76 25 17
+8 8 17 17 17 17
