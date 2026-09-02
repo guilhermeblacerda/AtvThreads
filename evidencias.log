@@ -83,3 +83,45 @@ Arquivos gerados:
 8 42 76 255 127 17
 8 25 34 76 25 17
 8 8 17 17 17 17
+
+Iniciando cálculos...
+Dimensões: 4x4, Iterações: 50, Threads: 1
+Serial completado em 0.003658 segundos
+OpenMP completado em 0.003160 segundos
+Pthreads 1 completado em 0.004208 segundos
+Pthreads 2 completado em 0.003280 segundos
+Todos os cálculos concluídos!
+Arquivos gerados:
+- mandelbrot_gbl2_serial.pgm
+- mandelbrot_gbl2_openmp.pgm
+- mandelbrot_gbl2_pthreads1.pgm
+- mandelbrot_gbl2_pthreads2.pgm
+- times.txt
+
+Iniciando cálculos...
+Dimensões: 6x6, Iterações: 30, Threads: 3
+Serial completado em 0.002643 segundos
+OpenMP completado em 0.003288 segundos
+Pthreads 1 completado em 0.003049 segundos
+Pthreads 2 completado em 0.002781 segundos
+Todos os cálculos concluídos!
+Arquivos gerados:
+- mandelbrot_gbl2_serial.pgm
+- mandelbrot_gbl2_openmp.pgm
+- mandelbrot_gbl2_pthreads1.pgm
+- mandelbrot_gbl2_pthreads2.pgm
+- times.txt
+
+Iniciando cálculos...
+Dimensões: 10x6, Iterações: 40, Threads: 4
+Serial completado em 0.003264 segundos
+OpenMP completado em 0.002919 segundos
+Pthreads 1 completado em 0.003567 segundos
+Pthreads 2 completado em 0.003830 segundos
+Todos os cálculos concluídos!
+Arquivos gerados:
+- mandelbrot_gbl2_serial.pgm
+- mandelbrot_gbl2_openmp.pgm
+- mandelbrot_gbl2_pthreads1.pgm
+- mandelbrot_gbl2_pthreads2.pgm
+- times.txt

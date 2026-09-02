@@ -245,10 +245,10 @@ void abrir_arquivo_times(double serial_time, double openmp_time,
         return;
     }
     
-    fprintf(file, "Serial: %.6f s\n", serial_time);
-    fprintf(file, "OpenMP: %.6f s\n", openmp_time);
-    fprintf(file, "Pthreads 1: %.6f s\n", pthreads1_time);
-    fprintf(file, "Pthreads 2: %.6f s\n", pthreads2_time);
+    fprintf(file, "Serial: %.6f segundos\n", serial_time);
+    fprintf(file, "OpenMP: %.6f segundos\n", openmp_time);
+    fprintf(file, "Pthreads 1: %.6f segundos\n", pthreads1_time);
+    fprintf(file, "Pthreads 2: %.6f segundos\n", pthreads2_time);
     
     fclose(file);
 }

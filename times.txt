@@ -1,0 +1,4 @@
+Serial: 0.003264 s
+OpenMP: 0.002919 s
+Pthreads 1: 0.003567 s
+Pthreads 2: 0.003830 s
